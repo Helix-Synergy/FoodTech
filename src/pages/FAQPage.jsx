@@ -17,7 +17,7 @@ export const faqData = [
   {
     question: "When and where will FOODTECH-2027 take place?",
     answer:
-      "FOODTECH-2027 will held on April 26–27, 2027, in Barcelona, Spain",
+      "FOODTECH-2027 will be held on April 26–27, 2027, in Barcelona, Spain",
   },
   {
     question: "What are the highlights of FOODTECH-2027?",
