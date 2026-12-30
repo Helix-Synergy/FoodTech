@@ -111,7 +111,7 @@ const Footer = () => {
 
           <div className="flex flex-row gap-2 items-center justify-center md:justify-start text-sm sm:text-base">
             <WhatsAppIcon className="h-5 w-5 fill-orange" />
-            <p>+1-703-651-6096</p>
+            <p>+1-619-567-0156</p>
           </div>
 
           <div className="flex flex-row gap-2 items-center justify-center md:justify-start text-sm sm:text-base">
