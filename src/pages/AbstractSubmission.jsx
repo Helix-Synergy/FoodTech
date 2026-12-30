@@ -40,6 +40,15 @@ const AbstractSubmission = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!form.abstract) {
+      setStatus({ type: "error", message: "Please attach your abstract PDF." });
+      return;
+    }
+    if (form.abstract.type !== "application/pdf" || form.abstract.size > 10 * 1024 * 1024) {
+      setStatus({ type: "error", message: "Please upload a PDF file up to 10 MB." });
+      return;
+    }
+
     setLoading(true);
     setStatus({ type: "", message: "" });
 
@@ -58,8 +67,8 @@ const AbstractSubmission = () => {
         `${apiUrl}/abstract-submission`,
         formData,
         {
-          headers: { "Content-Type": "multipart/form-data" },
-          withCredentials: true,
+          // Let the browser set the multipart boundary automatically.
+          withCredentials: false,
         }
       );
 
@@ -94,8 +103,9 @@ const AbstractSubmission = () => {
           error.message ||
           "Submission failed. Please try again.",
       });
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
 const presentationOptions = [
@@ -198,45 +208,35 @@ const presentationOptions = [
   />
 </div>
 
-<div className="flex flex-col gap-1 mt-5">
-  <label htmlFor="phone" className="text-sm font-medium text-gray-700 text-left">
-    Phone
-  </label>
-  <input
-    name="phone"
-    value={form.phone}
-    onChange={handleChange}
-    placeholder="Phone"
-    className="border border-gray-300 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-  />
-</div>
-
-<div className="flex flex-col gap-1 mt-5">
-  <label htmlFor="company" className="text-sm font-medium text-gray-700 text-left">
-    Company / University
-  </label>
-  <input
-    name="company"
-    value={form.company}
-    onChange={handleChange}
-    placeholder="Company / University"
-    className="border border-gray-300 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-  />
-</div>
-
-<div className="flex flex-col gap-1 mt-5">
-  <label htmlFor="message" className="text-sm font-medium text-gray-700 text-left">
-    Your Message
-  </label>
-  <textarea
-    name="message"
-    value={form.message}
-    onChange={handleChange}
-    placeholder="Your Message"
-    rows={4}
-    required
-    className="border border-gray-300 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none"
-  />
+<div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-5">
+  <div className="flex flex-col gap-1">
+    <label htmlFor="mobileNumber" className="text-sm font-medium text-gray-700 text-left">Phone</label>
+    <input id="mobileNumber" type="tel" name="mobileNumber" value={form.mobileNumber} onChange={handleChange} placeholder="Phone number" required className="border border-gray-300 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+  </div>
+  <div className="flex flex-col gap-1">
+    <label htmlFor="university" className="text-sm font-medium text-gray-700 text-left">Company / University</label>
+    <input id="university" name="university" value={form.university} onChange={handleChange} placeholder="Company / University" required className="border border-gray-300 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+  </div>
+  <div className="flex flex-col gap-1 md:col-span-2">
+    <label htmlFor="affiliation" className="text-sm font-medium text-gray-700 text-left">Department / Affiliation</label>
+    <input id="affiliation" name="affiliation" value={form.affiliation} onChange={handleChange} placeholder="Department / Affiliation" required className="border border-gray-300 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+  </div>
+  <div className="flex flex-col gap-1 md:col-span-2">
+    <label htmlFor="address" className="text-sm font-medium text-gray-700 text-left">Address</label>
+    <input id="address" name="address" value={form.address} onChange={handleChange} placeholder="Street / City" required className="border border-gray-300 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+  </div>
+  <div className="flex flex-col gap-1">
+    <label htmlFor="state" className="text-sm font-medium text-gray-700 text-left">State</label>
+    <input id="state" name="state" value={form.state} onChange={handleChange} placeholder="State / Province" required className="border border-gray-300 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+  </div>
+  <div className="flex flex-col gap-1">
+    <label htmlFor="country" className="text-sm font-medium text-gray-700 text-left">Country</label>
+    <input id="country" name="country" value={form.country} onChange={handleChange} placeholder="Country" required className="border border-gray-300 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+  </div>
+  <div className="flex flex-col gap-1 md:col-span-2">
+    <label htmlFor="message" className="text-sm font-medium text-gray-700 text-left">Additional Message (optional)</label>
+    <textarea id="message" name="message" onChange={handleChange} placeholder="Additional information (optional)" rows={3} className="border border-gray-300 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none" />
+  </div>
 </div>
 
         <select
